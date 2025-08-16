@@ -1,14 +1,38 @@
-spring:
-  application:
-    name: back
-  datasource:
-    url: jdbc:h2:mem:testdb
-    driver-class-name: org.h2.Driver
-    username: sa
-    password:
-  h2:
-    console:
-      enabled: true
 
-  refly:
-    data-source: dummy   # ? ??? work24 ? ??? ? API? ?? ??
+hrd:
+  base-url: https://www.work24.go.kr/cm/openApi/call/hr/callOpenApiSvcInfo310L01.do
+  detail-url: https://www.work24.go.kr/cm/openApi/call/hr/callOpenApiSvcInfo310D01.do
+  keys:
+    # 국민내일배움카드
+    card: ${WORK24_CARD_KEY}
+    # 일학습병행
+    apprentice: ${WORK24_APPRENTICE_KEY}
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/refly?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Seoul&characterEncoding=utf8
+    username: refly
+    password: Refly@2025
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate.format_sql: true
+
+  mvc:
+    cors:
+      mappings:
+        - path-pattern: /api/**
+          allowed-origins: "https://bytecookie.click"
+          allowed-methods: GET,POST,DELETE,PUT,OPTIONS
+          allowed-headers: "*"
+          allow-credentials: true
+
+# application.yml
+server:
+  port: 8080
+
+
+
+
